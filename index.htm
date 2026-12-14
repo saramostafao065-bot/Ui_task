@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تفاصيل الخدمة | سوق الطلاب</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0f2a6b;--blue:#1e44a8;--bg:#f3f5f9;--card:#fff;--text:#1b2433;--muted:#5b6678;--line:#e3e7ee;--tag:#e8eefc}
+*{box-sizing:border-box;margin:0}
+body{font-family:Cairo,Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+a{color:inherit;text-decoration:none}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.15rem}
+.logo i{background:var(--blue);color:#fff;font-style:normal;border-radius:8px;width:32px;height:32px;display:grid;place-items:center;font-size:.9rem}
+nav{display:flex;gap:20px;flex:1;font-size:.9rem;color:var(--muted)}
+nav a.on{color:var(--blue);font-weight:600;border-bottom:2px solid var(--blue)}
+.auth{display:flex;gap:8px}
+.btn{border-radius:8px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--text)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.banner{background:var(--navy);color:#fff;padding:28px 0}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+.crumbs{font-size:.8rem;opacity:.8}
+.banner h1{font-size:1.8rem;margin-top:4px}
+main{max-width:1100px;margin:32px auto;padding:0 20px;display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
+.tag{display:inline-block;background:var(--tag);color:var(--blue);font-size:.75rem;padding:2px 10px;border-radius:6px}
+.card h2{font-size:1.7rem;margin:12px 0}
+.provider{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--tag);color:var(--blue);display:grid;place-items:center;font-weight:700}
+.provider small{color:var(--muted);display:block;line-height:1.3}
+h3{font-size:1rem;margin:18px 0 6px}
+.card p{color:var(--muted);font-size:.92rem}
+ul{list-style:none;padding:0}
+li{color:var(--muted);font-size:.92rem;padding-inline-start:22px;position:relative}
+li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--blue)}
+.pager{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);margin-top:26px;padding-top:18px;font-size:.85rem;color:var(--muted)}
+aside{display:grid;gap:16px}
+.price{background:var(--navy);color:#fff;border-radius:14px;padding:22px}
+.price .big{font-size:1.7rem;font-weight:700}
+.price .row{display:flex;justify-content:space-between;font-size:.85rem;border-top:1px solid rgba(255,255,255,.2);margin:12px 0 16px;padding-top:12px}
+.price .btn{width:100%;background:#fff;color:var(--navy);font-weight:600;padding:10px}
+.contact{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;font-size:.88rem}
+.contact b{display:block;margin-bottom:6px}
+.safe{font-size:.8rem;color:var(--blue)}
+footer{background:var(--navy);color:#fff;margin-top:40px;padding:30px 0 16px;font-size:.85rem}
+.fgrid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.fgrid div{display:flex;flex-direction:column;gap:2px}
+.fgrid b{font-size:1rem}
+.copy{border-top:1px solid rgba(255,255,255,.2);margin-top:20px;padding-top:12px;opacity:.8;font-size:.78rem}
+@media(max-width:800px){main{grid-template-columns:1fr}aside{order:-1}nav{display:none}}
+.ov{position:fixed;inset:0;background:rgba(10,20,50,.55);display:none;place-items:center;padding:16px;z-index:50}
+.ov.show{display:grid}
+.modal{background:#fff;border-radius:14px;padding:24px;width:100%;max-width:440px;max-height:90vh;overflow:auto}
+.modal h3{margin:0 0 12px;font-size:1.2rem}
+.modal label{display:block;font-size:.85rem;margin-top:10px;font-weight:600}
+.modal input,.modal textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-top:4px}
+.modal input:focus,.modal textarea:focus,.btn:focus-visible{outline:2px solid var(--blue)}
+.err{color:#b3261e;font-size:.8rem;min-height:1.1em}
+.acts{display:flex;gap:8px;margin-top:16px}
+.acts .btn{flex:1;padding:9px}
+.modal ul{margin-top:6px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#14532d;color:#fff;padding:10px 18px;border-radius:10px;display:none;z-index:60}
+.price .btn:disabled{opacity:.7;cursor:default}
+.contact a{color:var(--blue)}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="logo" href="index.html"><i>س</i> سوق الطلاب</a>
+  <nav>
+    <a href="index.html">الرئيسية</a><a class="on" href="index.html">الخدمات</a>
+    <a href="how-it-works.html">كيف يعمل</a><a href="#">أضف خدمتك</a>
+    <a href="#">من نحن</a><a href="contact.html">تواصل معنا</a>
+  </nav>
+  <div class="auth"><a class="btn" href="#">تسجيل الدخول</a><a class="btn primary" href="#">إنشاء حساب</a></div>
+</div></header>
+
+<section class="banner"><div class="wrap">
+  <div class="crumbs"><a href="index.html">الرئيسية</a> / <a href="index.html">الخدمات</a> / تفاصيل الخدمة</div>
+  <h1>تفاصيل الخدمة</h1>
+</div></section>
+
+<main>
+  <article class="card">
+    <span class="tag" id="service-category"></span>
+    <h2 id="service-title"></h2>
+    <div class="provider">
+      <div class="avatar" id="service-avatar"></div>
+      <div><b id="service-provider"></b><small id="service-college"></small></div>
+    </div>
+    <h3>عن الخدمة</h3>
+    <p id="service-description"></p>
+    <h3>ما الذي ستحصل عليه</h3>
+    <ul id="service-features"></ul>
+    <div class="pager">
+      <button class="btn" id="prev">← الخدمة السابقة</button>
+      <span id="counter"></span>
+      <button class="btn" id="next">الخدمة التالية →</button>
+    </div>
+  </article>
+
+  <aside>
+    <div class="price">
+      <small>السعر</small>
+      <div class="big" id="service-price"></div>
+      <div class="row"><span>المدة</span><span id="service-duration"></span></div>
+      <button class="btn" id="request-btn">اطلب هذه الخدمة</button>
+    </div>
+    <div class="contact">
+      <b>معلومات التواصل</b>
+      <div id="service-phone"></div>
+      <div id="service-email"></div>
+    </div>
+    <a class="safe" href="#">اقرأ نصائح الأمان قبل التعامل ←</a>
+  </aside>
+</main>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><b>سوق الطلاب</b><span>منصة بسيطة لتبادل الخدمات بين طلاب الجامعة.</span></div>
+    <div><a href="index.html">الرئيسية</a><a href="index.html">الخدمات</a><a href="service-details.html">تفاصيل الخدمة</a><a href="request-service.html">طلب خدمة</a></div>
+    <div><a href="how-it-works.html">كيف يعمل</a><a href="contact.html">تواصل معنا</a></div>
+  </div>
+  <div class="copy">البريد الإلكتروني للسوق: example@university.edu</div>
+</div></footer>
+
+<div class="ov" id="req-ov"><form class="modal" id="req-form" role="dialog" aria-modal="true" aria-labelledby="req-h" novalidate>
+  <h3 id="req-h">طلب: <span id="req-title"></span></h3>
+  <label>اسمك<input id="r-name" required></label><div class="err" id="e-name"></div>
+  <label>رقم الموبايل<input id="r-phone" inputmode="tel" placeholder="01xxxxxxxxx"></label><div class="err" id="e-phone"></div>
+  <label>الميعاد المناسب<input id="r-time" placeholder="مثلاً: الخميس 5 مساءً"></label>
+  <label>رسالة (اختياري)<textarea id="r-msg" rows="3"></textarea></label>
+  <div class="acts"><button class="btn primary" type="submit">إرسال الطلب</button><button class="btn" type="button" data-close>إلغاء</button></div>
+</form></div>
+<div class="ov" id="safe-ov"><div class="modal" role="dialog" aria-modal="true">
+  <h3>نصائح الأمان قبل التعامل</h3>
+  <ul><li>اتقابلوا في مكان عام داخل الجامعة.</li><li>ماتدفعش مقدّم قبل ما تتفقوا على كل التفاصيل.</li><li>ماتشاركش بياناتك الشخصية الحساسة.</li><li>لو حسيت بأي حاجة غريبة، بلّغ إدارة المنصة.</li></ul>
+  <div class="acts"><button class="btn primary" data-close>تمام</button></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const SERVICES=[
+ {id:1,category:"التدريس",title:"دروس خصوصية في التفاضل والتكامل",provider:"منى أحمد",college:"كلية الهندسة",description:"شرح مبسّط لمنهج التفاضل والتكامل مع حل تمارين من الامتحانات السابقة. مناسب لطلاب السنة الأولى والثانية في الكليات العملية.",features:["جلسات فردية أو لمجموعة صغيرة","حل تمارين من امتحانات سابقة","متابعة بعد الجلسة عبر الرسائل"],price:120,unit:"الساعة",duration:"الجلسة ساعة واحدة",phone:"01000000100",email:"mona.ahmed@university.edu"},
+ {id:2,category:"التصميم",title:"تصميم لوجو وهوية بصرية",provider:"كريم سمير",college:"كلية الفنون التطبيقية",description:"تصميم لوجو احترافي لمشروعك أو فريقك مع ملفات جاهزة للطباعة والسوشيال ميديا.",features:["3 مقترحات مختلفة","تعديلان مجانيان","ملفات PNG وSVG"],price:300,unit:"التصميم",duration:"التسليم خلال 3 أيام",phone:"01000000200",email:"karim.samir@university.edu"},
+ {id:3,category:"البرمجة",title:"مساعدة في مشاريع بايثون",provider:"أحمد حسن",college:"كلية الحاسبات",description:"مراجعة وحل مشاكل مشاريع بايثون وشرح الأكواد خطوة بخطوة للمبتدئين.",features:["شرح الكود وتصحيح الأخطاء","نصائح لتنظيم المشروع","جلسات أونلاين"],price:100,unit:"الساعة",duration:"الجلسة ساعة واحدة",phone:"01000000300",email:"ahmed.hassan@university.edu"},
+ {id:4,category:"اللغات",title:"تقوية اللغة الإنجليزية للمحادثة",provider:"سارة مصطفى",college:"كلية الآداب",description:"محادثات يومية لتحسين النطق والطلاقة وتجهيز لمقابلات العمل.",features:["محادثة حرة وتصحيح","مفردات حسب تخصصك","تسجيل ملاحظات بعد كل جلسة"],price:80,unit:"الساعة",duration:"الجلسة 45 دقيقة",phone:"01000000400",email:"sara.mostafa@university.edu"},
+ {id:5,category:"الكتابة",title:"تدقيق لغوي للأبحاث والتقارير",provider:"يوسف علي",college:"كلية الإعلام",description:"مراجعة الأخطاء اللغوية والإملائية وتحسين صياغة التقارير والأبحاث.",features:["تدقيق إملائي ونحوي","تحسين الصياغة","تسليم سريع"],price:50,unit:"الصفحة",duration:"التسليم خلال يوم",phone:"01000000500",email:"youssef.ali@university.edu"},
+ {id:6,category:"التدريس",title:"مراجعة فيزياء 1 قبل الامتحان",provider:"هدى إبراهيم",college:"كلية العلوم",description:"مراجعة مركّزة على أهم القوانين والمسائل المتكررة في امتحانات فيزياء 1.",features:["ملخص للقوانين","حل نماذج امتحانات","أسئلة وأجوبة مفتوحة"],price:90,unit:"الساعة",duration:"الجلسة ساعتان",phone:"01000000600",email:"hoda.ibrahim@university.edu"},
+ {id:7,category:"التصوير",title:"تصوير فوتوغرافي لحفلات التخرج",provider:"عمر خالد",college:"كلية التجارة",description:"تصوير صور التخرج في الجامعة مع تعديل الألوان وتسليم الصور أونلاين.",features:["ساعة تصوير","30 صورة معدّلة","تسليم خلال 48 ساعة"],price:400,unit:"الجلسة",duration:"ساعة تصوير",phone:"01000000700",email:"omar.khaled@university.edu"},
+ {id:8,category:"الترجمة",title:"ترجمة مقالات علمية",provider:"نور محمود",college:"كلية الألسن",description:"ترجمة مقالات ومراجع علمية من الإنجليزية للعربية بدقة.",features:["ترجمة دقيقة للمصطلحات","مراجعة بعد الترجمة","تسليم ملف Word"],price:60,unit:"الصفحة",duration:"التسليم خلال يومين",phone:"01000000800",email:"nour.mahmoud@university.edu"},
+ {id:9,category:"البرمجة",title:"تصميم موقع بسيط لمشروع التخرج",provider:"مصطفى عادل",college:"كلية الحاسبات",description:"بناء موقع بسيط بـ HTML وCSS وجافاسكربت مع شرح طريقة تشغيله وتعديله.",features:["تصميم متجاوب مع الموبايل","كود منظّم وبتعليقات","شرح التسليم"],price:500,unit:"المشروع",duration:"التسليم خلال أسبوع",phone:"01000000900",email:"mostafa.adel@university.edu"}
+];
+
+async function getServices() {
+  return SERVICES;
+}
+async function submitRequest(request) {
+  const all = readRequests();
+  all.push(request);
+  saveRequests(all);
+  return request;
+}
+function readRequests() {
+  try { return JSON.parse(localStorage.getItem("requests") || "[]"); }
+  catch (e) { return []; }
+}
+function saveRequests(list) {
+  try { localStorage.setItem("requests", JSON.stringify(list)); }
+  catch (e) {}
+}
+
+const $ = (id) => document.getElementById(id);
+const PHONE_REGEX = /^01[0125][0-9]{8}$/;
+let services = [];
+let current = 0;
+
+function showToast(text) {
+  const t = $("toast");
+  t.textContent = text;
+  t.style.display = "block";
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => (t.style.display = "none"), 3000);
+}
+
+function render() {
+  const s = services[current];
+  document.title = s.title + " | سوق الطلاب";
+  $("service-category").textContent = s.category;
+  $("service-title").textContent = s.title;
+  $("service-avatar").textContent = s.provider.charAt(0);
+  $("service-provider").textContent = s.provider;
+  $("service-college").textContent = s.college;
+  $("service-description").textContent = s.description;
+  $("service-price").textContent = s.price + " ج.م / " + s.unit;
+  $("service-duration").textContent = s.duration;
+  $("counter").textContent = "الخدمة " + (current + 1) + " من " + services.length;
+
+  const list = $("service-features");
+  list.innerHTML = "";
+  s.features.forEach((f) => {
+    const li = document.createElement("li");
+    li.textContent = f;
+    list.appendChild(li);
+  });
+
+  $("service-phone").innerHTML = "";
+  const tel = document.createElement("a");
+  tel.href = "tel:" + s.phone;
+  tel.textContent = s.phone;
+  $("service-phone").append("📞 ", tel);
+
+  $("service-email").innerHTML = "";
+  const mail = document.createElement("a");
+  mail.href = "mailto:" + s.email;
+  mail.textContent = s.email;
+  $("service-email").append("✉ ", mail);
+
+  const already = readRequests().some((r) => r.serviceId === s.id);
+  $("request-btn").disabled = already;
+  $("request-btn").textContent = already ? "تم إرسال طلبك ✓" : "اطلب هذه الخدمة";
+}
+
+function goTo(index) {
+  current = (index + services.length) % services.length;
+  try { history.replaceState(null, "", "?id=" + services[current].id); } catch (e) {}
+  render();
+  window.scrollTo(0, 0);
+}
+$("prev").addEventListener("click", () => goTo(current - 1));
+$("next").addEventListener("click", () => goTo(current + 1));
+
+function openBox(id) { $(id).classList.add("show"); }
+function closeBoxes() {
+  document.querySelectorAll(".ov").forEach((o) => o.classList.remove("show"));
+}
+document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", closeBoxes));
+document.querySelectorAll(".ov").forEach((o) =>
+  o.addEventListener("click", (e) => { if (e.target === o) closeBoxes(); })
+);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeBoxes(); });
+
+document.querySelector(".safe").addEventListener("click", (e) => {
+  e.preventDefault();
+  openBox("safe-ov");
+});
+$("request-btn").addEventListener("click", () => {
+  $("req-title").textContent = services[current].title;
+  openBox("req-ov");
+  $("r-name").focus();
+});
+
+$("req-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = $("r-name").value.trim();
+  const phone = $("r-phone").value.trim();
+  const nameOk = name.length >= 2;
+  const phoneOk = PHONE_REGEX.test(phone);
+  $("e-name").textContent = nameOk ? "" : "اكتب اسمك";
+  $("e-phone").textContent = phoneOk ? "" : "اكتب رقم موبايل صحيح (11 رقم)";
+  if (!nameOk || !phoneOk) return;
+
+  const s = services[current];
+  await submitRequest({
+    serviceId: s.id,
+    serviceTitle: s.title,
+    name: name,
+    phone: phone,
+    time: $("r-time").value.trim(),
+    message: $("r-msg").value.trim(),
+    createdAt: new Date().toISOString(),
+  });
+  $("req-form").reset();
+  closeBoxes();
+  render();
+  showToast("تم إرسال طلبك بنجاح");
+});
+
+(async function start() {
+  services = await getServices();
+  const id = Number(new URLSearchParams(location.search).get("id"));
+  const found = services.findIndex((s) => s.id === id);
+  current = found >= 0 ? found : 0;
+  render();
+})();
+</script>
+</body>
+</html>
