@@ -1,0 +1,291 @@
+body{
+    background-color: whitesmoke;
+    font-family: 'cairo';
+}
+.head{
+ 
+ display: flex;
+ align-items: center;
+ padding: 5px;
+}
+.head h2{
+    position: relative;
+    right: 46px;
+    color: #153c8c;
+    
+}
+.list {
+    display: flex;
+    gap: 50px;
+    position: relative;
+    right: 16%;
+    
+}
+.list a{
+    border-radius: 10px;
+    padding: 5px;
+    color:black;
+    text-decoration:none; 
+}
+.list a:hover{
+    color: #0f48ba;
+    font-weight: bold;
+    font-size: large;
+
+}
+.top{
+    background-color: #153c8c;
+    color: white;
+    border-radius:20px ;
+    font-size: small;
+    width:40%;
+    position: relative;
+    right: 32%;
+    text-align: center;
+    
+}
+.cource_1{
+    background-color: white;
+    padding: 20px;
+    width: 50%;
+    position: relative;
+    right: 24%;
+    top: 20px;
+    border-radius: 20px;
+}
+#t{
+    background-color: aliceblue;
+    padding: 5px;
+    width: 7%;
+    position: absolute;
+    background-color: #bfd4f8;
+    text-align: center;
+    top: 30px;
+    color: #0f48ba;
+    border-radius: 10px;
+}
+.cource_1 h2{
+
+    padding: 10px;
+    font-size:xx-large ;
+}
+.cource_1 > h6{
+  
+    padding: 3px;
+    display: inline;
+    margin: 5px;
+    font-size: large;
+}
+.cource_1 >h3{
+    font-size: x-large;
+    margin-right: 5px;
+}
+.foter h6{
+    position: absolute;
+    right: 46%;
+    top: 88%;
+    font-size: medium;
+}
+
+.back{
+    position: absolute;
+    right: 82%;
+    bottom: 10px;
+}
+.next{
+    
+    text-decoration: none;
+    background-color: white;
+    padding: 5px;
+    border-radius: 10px;
+    border: #0f48ba 1px solid;
+}
+.next:hover{
+    color: white;
+    background-color: #0f48ba;
+}
+.back{
+    
+    text-decoration: none;
+    background-color: white;
+    padding: 5px;
+    border-radius: 10px;
+    border: #0f48ba 1px solid;
+}
+.back:hover{
+    color: white;
+    background-color: #0f48ba;
+} 
+.salary{
+    background-color: #153c8c;
+    padding: 10px;
+    width: 30%;
+
+    border-radius: 20px;
+    
+    /* right: 58%; */
+    
+ }
+.salary h2{
+    font-size: x-large;
+    color: white;
+    display: block;
+}
+.salary p{
+    display: inline;
+    color: white;
+}
+.salary a{
+    display: flex;
+    text-decoration: none;
+    position: relative;
+    right: 25%;
+    background-color: white;
+    width: 40%;
+    padding: 5px;
+    margin: 5px;
+    border: #0f48ba 1px solid;
+    border-radius: 10px;
+    justify-content: space-around;
+}
+.connect{
+    background-color: #153c8c;
+    
+    
+    display: block;
+    padding: 10px;
+    border-radius: 20px;
+    height: 20%;
+    color: white;
+    width: 20%;
+}
+.foot{
+    background-color:gray;
+    text-align: center;
+    padding: 1px;
+    margin: 20px 0px;
+    margin-top: 36px;
+}
+.info{
+    margin-top: 30px;
+    display: flex;
+    margin-right: 24%;
+    gap: 20px;
+}  
+ @media screen and (max-width:786px)  {
+ .cource_1{
+    /* flex-direction: column; */
+    position: relative;
+    width: 70%;
+    right: 10%;
+ }  
+ .top{
+    right: 0px;
+ }
+ #t{
+    display: none;
+ }
+ 
+
+ .head h2{
+    font-size: medium;
+ }
+ .list {
+    right: 8%;
+ }
+ .list a{
+    
+    font-size: small;
+ } 
+ #t{
+    width: 20%;
+    margin: 0px;
+ }
+ .back{
+
+
+ }
+ .salary{
+     width: 40%;
+     height: 20%;
+
+    
+} 
+.salary a{
+    position: relative;
+    width: 60%;
+    right: 15%;
+    
+    
+    text-align: center;
+}
+ .connect {
+
+    width: 40%;
+} 
+.list{
+    display: inline;
+    position: relative;
+    
+}
+
+.head h2{
+    position: static;
+}
+.top{
+    width: 50%;
+    font-size: small;
+}
+.foter h6{
+  position: static;
+  margin-bottom: -25px;
+  margin-right: 38%;
+      
+}
+.info{
+    display: flex;
+    position: relative;
+    left: 10%;
+}
+
+}
+@media screen and (max-width:1200px) {
+  .cource_1{width: 70%;
+    right: 11%;
+  }
+  .list{
+     position: relative; 
+     gap: 20px;
+    right: 10%;
+  }
+  .salary{
+    width: 35%;
+  }
+  .connect{
+    width: 30%;
+  }
+  .info{
+    position: relative;
+    left: 12%;
+  }
+  .salary a{
+    display: block;
+  } 
+  .next{font-size: small;}
+  .back{
+    font-size: small;
+    margin-right: -10px;
+  }
+}  
+@media screen and (max-width:850px){
+    .back{
+        width: 18%;
+        margin-right: -30px;
+        font-size: small;
+    }
+    .next{
+        font-size: small;
+    }
+}
+
+

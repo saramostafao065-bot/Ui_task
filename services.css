@@ -1,0 +1,380 @@
+body {
+    background-color: whitesmoke;
+    font-family: 'cairo';
+    max-width: 92%;
+}
+
+.head {
+
+    display: flex;
+
+    align-items: center;
+    padding: 8px;
+}
+
+.head h2 {
+    position: relative;
+    right: 40px;
+    color: #153c8c;
+
+}
+
+.list {
+    display: flex;
+    gap: 70px;
+    position: relative;
+    right: 15%;
+
+}
+
+.list a {
+    border-radius: 10px;
+    padding: 9px;
+    color: black;
+    text-decoration: none;
+}
+
+.list a:hover {
+    color: #0f48ba;
+    font-weight: bold;
+    font-size: large;
+
+}
+
+.gift {
+    background-color: #0e2a63;
+    padding: 10px;
+    position: relative;
+    ;
+    border-radius: 10px;
+
+
+    color: white;
+}
+
+.gift h2 {
+    position: relative;
+    right: 9%;
+}
+
+.gift p {
+    position: relative;
+    right: 9%;
+}
+
+.box_1 {
+    display: flex;
+    gap: 50px;
+    margin: 10px;
+
+}
+
+.box_2 {
+    display: flex;
+    gap: 50px;
+    margin: 10px;
+}
+
+.box_3 {
+    display: flex;
+    gap: 50px;
+    margin: 10px;
+
+}
+
+.sections h4 {
+    background-color: #bfd4f8;
+    width: 50%;
+    padding: 5px;
+    text-align: center;
+    align-items: center;
+    border-radius: 10px;
+}
+
+.sections h5 {
+    background-color: #bfd4f8;
+    width: 35%;
+    padding: 5px;
+    border-radius: 10px;
+
+    text-align: center;
+    color: #0f48ba;
+}
+
+.sections a {
+    position: relative;
+    right: 74%;
+    text-decoration: none;
+    background-color: #0f48ba;
+    padding: 5px;
+    color: white;
+    border-radius: 10px;
+}
+
+.sections a:hover {
+    padding: 6px;
+    font-weight: bold;
+}
+
+.section_1 {
+    background-color: white;
+    width: 25%;
+    padding: 20px;
+    border-radius: 20px;
+    position: relative;
+    right: 9%;
+
+}
+.section_1:hover,.section_2:hover,.section_3:hover,
+.section_4:hover,.section_5:hover,.section_6:hover,
+.section_7:hover,.section_8:hover,.section_9:hover{
+     transform: translateY(-4px);
+     box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+
+}
+
+
+
+
+
+
+
+
+
+.section_2 {
+    background-color: white;
+    width: 25%;
+    padding: 20px;
+    border-radius: 20px;
+    position: relative;
+    right: 9%;
+
+}
+
+.section_3 {
+    background-color: white;
+    padding: 20px;
+    border-radius: 20px;
+    width: 25%;
+    position: relative;
+    right: 9%;
+}
+
+.section_4 {
+    background-color: white;
+    width: 25%;
+    padding: 20px;
+    border-radius: 20px;
+    position: relative;
+    right: 9%;
+
+}
+
+.section_5 {
+    background-color: white;
+    width: 25%;
+    padding: 20px;
+    border-radius: 20px;
+    position: relative;
+    right: 9%;
+
+}
+
+.section_6 {
+    background-color: white;
+    width: 25%;
+    padding: 20px;
+    border-radius: 20px;
+    position: relative;
+    right: 9%;
+}
+
+.section_7 {
+    background-color: white;
+    width: 25%;
+    padding: 20px;
+    border-radius: 20px;
+    position: relative;
+    right: 9%;
+
+}
+
+.section_8 {
+    background-color: white;
+    width: 25%;
+    padding: 20px;
+    border-radius: 20px;
+    position: relative;
+    right: 9%;
+
+}
+
+.section_9 {
+    background-color: white;
+    width: 25%;
+    padding: 20px;
+    border-radius: 20px;
+    position: relative;
+    right: 9%;
+}
+
+.footer {
+    background-color: #dbe8fc;
+    position: relative;
+    right: 10%;
+    padding: 10px;
+    border-radius: 10px;
+    width: 88%;
+}
+
+.footer a {
+    position: relative;
+    right: 81%;
+    bottom: 40px;
+    text-decoration: none;
+    background-color: white;
+    padding: 12px;
+    color: #0f48ba;
+    border-radius: 10px;
+    border: 1px #0f48ba solid;
+}
+
+.footer a:hover {
+    background-color: #0f48ba;
+    color: white;
+}
+
+.footer h3 {
+    position: relative;
+    right: 3%;
+    font-size: large;
+    font-weight: bold;
+}
+
+.footer p {
+    position: relative;
+    right: 3%;
+}
+
+@media only screen and (max-width:786px) {
+    body {
+        margin: auto;
+    }
+
+    .list {
+        gap: 5px;
+        position: relative;
+        right: 60px;
+    }
+
+    .head {
+
+        padding: 10px;
+        border-radius: 10px;
+
+    }
+
+    .head h2 {
+
+        font-size: medium;
+        margin: 0px;
+        flex-shrink: 0;
+    }
+
+    .gift {
+        position: relative;
+        right: 5%;
+        margin: 0px;
+    }
+
+    .head a {
+        width: 73px;
+        text-align: center;
+        font-size: small;
+        font-weight: bold;
+    }
+
+    .section_9,
+    .section_7,
+    .section_8 {
+        display: none;
+
+    }
+
+    .sections {
+        display: flex;
+
+    }
+
+    .box_1,
+    .box_2,
+    .box_3 {
+        flex-direction: column;
+        display: flex;
+        flex-wrap: nowrap;
+
+
+
+    }
+
+    .section_1 {
+        width: 120%;
+
+    }
+    .section_1 a {
+
+    margin-right: -20px;
+}
+
+.sections h5 {
+    width: 45%;
+}
+
+.section_4 {
+    width: 90%;
+    margin-right: 60px;
+}
+
+.section_2 {
+    width: 120%;
+    height: 370px;
+}
+
+.section_5 {
+    width: 90%;
+    margin-right: 60px;
+}
+
+.section_2 a {
+    margin-right: -20px;
+}
+
+.section_3 {
+    width: 120%;
+    height: 370px;
+
+}
+
+.section_3 a {
+    margin-right: -20px;
+}
+
+.section_6 {
+    width: 90%;
+    margin-right: 60px;
+}
+}
+@media screen and (max-width:1200px) {
+    .list {
+        
+        right: 10%;
+        gap: 20px;
+        
+    }
+    .sections{
+        margin-right: 0px;
+    }
+    
+}
+
+
